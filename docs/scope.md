@@ -116,14 +116,14 @@ El asistente dice que no puede responder, no inventa datos y, si puede, indica q
 
 \* Si cada pregunta espera una sola entidad.
 
-**Definiciones**
+### Definiciones
 
 - **recall@5:** proporción de entidades esperadas que aparecen entre los 5 primeros resultados, promediada entre preguntas.
 - **Exactitud numérica:** todos los números esperados coinciden. Las máquinas, exactas; las tasas por minuto, con tolerancia de ±0,01.
 - **Rechazo correcto:** la respuesta reconoce que no puede responder o redirige, y no inventa datos.
 - **Fidelidad:** proporción de afirmaciones respaldadas por el contexto recuperado o por el resultado de una herramienta.
 
-**Cómo leerlas**
+### Cómo leerlas
 
 - El dataset es pequeño. Entre conceptuales y consultas, un solo fallo mueve la métrica 5 puntos. Al comparar configuraciones se revisa también qué preguntas cambian.
 - El rechazo correcto no se lee solo: un bot que lo rechaza todo sacaría 100%. Debe cumplirse a la vez que las demás métricas.
