@@ -145,6 +145,16 @@ def test_log_is_append_only_with_a_single_title(tmp_path: Path) -> None:
     assert after.count("\n## ") == 2
 
 
+def test_only_english_questions_are_marked(capsys: pytest.CaptureFixture[str]) -> None:
+    # A retriever that finds nothing leaves every question incomplete
+    assert cli("--retriever", "tests.fakes:empty_retriever", "--no-log") == 0
+
+    out = capsys.readouterr().out
+    assert "| no | Q001 (en), Q002 |" in out
+    assert "| sí | Q003 |" not in out
+    assert "| no | Q003 |" in out
+
+
 def test_no_log_prints_the_report_without_writing(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

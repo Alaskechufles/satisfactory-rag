@@ -37,3 +37,4 @@ SAMPLE_ANSWERS = {
 }
 
 sample_retriever = FixedRetriever(SAMPLE_ANSWERS)
+empty_retriever = FixedRetriever({})
