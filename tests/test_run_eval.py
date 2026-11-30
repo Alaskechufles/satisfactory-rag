@@ -43,7 +43,8 @@ def test_metrics_match_the_values_worked_out_by_hand() -> None:
 def test_questions_with_incomplete_recall_are_listed() -> None:
     main_group, guide = reports().values()
 
-    assert (main_group.incomplete, guide.incomplete) == (("Q001",), ())
+    assert [q.id for q in main_group.incomplete] == ["Q001"]
+    assert guide.incomplete == ()
 
 
 def test_k_reaches_the_metric() -> None:
@@ -126,7 +127,8 @@ def test_finished_run_adds_an_entry_to_the_log(
     assert "- **Commit:** abc1234\n" in text
     assert f"`{RETRIEVER}`, k=5" in text
     assert "5 preguntas, huella `" in text
-    assert "| Conceptual + consulta | 2 | 0.750 | 0.750 | ≥ 0.85 | no | Q001 |" in text
+    # Q001 is asked in English, so it is marked for review one by one
+    assert "| Conceptual + consulta | 2 | 0.750 | 0.750 | ≥ 0.85 | no | Q001 (en) |" in text
     assert "| Guía | 1 | 1.000 | 0.333 | ≥ 0.70 | sí | - |" in text
     assert "| Guía | 1 | 1.000 | 0.333 |" in capsys.readouterr().out
 

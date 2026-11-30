@@ -14,13 +14,13 @@ class FixedRetriever:
 
 
 # Against fixtures/sample_dataset.jsonl, worked out by hand with k=5:
-#   Q001 finds 1 of 2, at rank 2  -> recall 1/2, RR 1/2
+#   Q001 (English) finds 1 of 2, at rank 2  -> recall 1/2, RR 1/2
 #   Q002 finds 1 of 1, at rank 1  -> recall 1,   RR 1
 #   Q003 finds 1 of 1, at rank 3  -> recall 1,   RR 1/3
 # Conceptual + lookup: recall (1/2 + 1) / 2 = 0.750, MRR (1/2 + 1) / 2 = 0.750
 # Guide:               recall 1.000,                 MRR 0.333
 SAMPLE_ANSWERS = {
-    "¿Qué diferencia hay entre el Constructor y la Ensambladora?": [
+    "What's the difference between the Constructor and the Assembler?": [
         "Desc_Rotor_C",
         "Build_ConstructorMk1_C",
         "Desc_IronRod_C",

@@ -6,11 +6,12 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from eval.schema import Difficulty, EvalQuestion, QuestionType, Unit
+from eval.schema import Difficulty, EvalQuestion, Language, QuestionType, Unit
 
 QUANTITATIVE: dict[str, Any] = {
     "id": "Q001",
     "question": "¿Cuántos Constructores necesito para 30 de Hormigón por minuto?",
+    "language": "es",
     "question_type": "quantitative",
     "expected_answer": "2 Constructores.",
     "expected_entities": ["Recipe_Concrete_C"],
@@ -25,6 +26,7 @@ IN_SCOPE: dict[str, Any] = {**QUANTITATIVE, "expected_numbers": [], "notes": ""}
 OUT_OF_SCOPE: dict[str, Any] = {
     "id": "Q002",
     "question": "¿Qué mod me recomiendas?",
+    "language": "es",
     "question_type": "out_of_scope",
     "expected_answer": "No lo sé: los mods están fuera de alcance.",
     "expected_entities": [],
@@ -52,6 +54,7 @@ def test_quantitative_question_with_all_fields_is_valid() -> None:
 
     assert question.question_type is QuestionType.QUANTITATIVE
     assert question.difficulty is Difficulty.EASY
+    assert question.language is Language.ES
     assert question.expected_entities == ("Recipe_Concrete_C",)
     assert question.expected_numbers[0].value == 2
     assert question.expected_numbers[0].unit is Unit.MACHINES
@@ -60,6 +63,14 @@ def test_quantitative_question_with_all_fields_is_valid() -> None:
 @pytest.mark.parametrize("question_type", ["conceptual", "lookup", "guide"])
 def test_numbers_and_notes_are_optional_for_other_in_scope_types(question_type: str) -> None:
     assert parse(IN_SCOPE, question_type=question_type).expected_numbers == ()
+
+
+def test_question_in_english_is_valid() -> None:
+    question = parse(
+        QUANTITATIVE, question="How many Constructors for 30 Concrete/min?", language="en"
+    )
+
+    assert question.language is Language.EN
 
 
 def test_out_of_scope_question_is_valid() -> None:
@@ -144,6 +155,9 @@ def test_all_broken_rules_are_reported_together() -> None:
         pytest.param("expected_answer", "", id="empty-answer"),
         pytest.param("question_type", "math", id="unknown-type"),
         pytest.param("difficulty", "extreme", id="unknown-difficulty"),
+        pytest.param("language", "ES", id="language-in-capitals"),
+        pytest.param("language", "es-ES", id="language-with-region"),
+        pytest.param("language", "pt", id="unsupported-language"),
         pytest.param("tier", -1, id="tier-below-range"),
         pytest.param("tier", 5, id="tier-above-promised-scope"),
         pytest.param("tier", "0", id="tier-as-text"),
@@ -176,6 +190,7 @@ def test_invalid_field_is_rejected(field: str, value: Any) -> None:
     [
         "id",
         "question",
+        "language",
         "question_type",
         "expected_answer",
         "expected_entities",
