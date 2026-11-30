@@ -4,7 +4,7 @@ Este documento decide qué entra en el backlog y cómo se mide si el asistente f
 
 ## Persona objetivo
 
-**Jugador en sus primeras 20 horas, entre tier 0 y tier 4.** Juega en español y pregunta mientras juega, con frases cortas y sin el vocabulario exacto ("placas", "varillas", "la máquina de tornillos"). Necesita una respuesta que pueda aplicar enseguida, con los nombres tal como los verá en el juego y en la wiki.
+**Jugador en sus primeras 20 horas, entre tier 0 y tier 4.** Juega sobre todo en español, aunque a veces pregunta en inglés porque así encuentra los nombres en la wiki. Pregunta mientras juega, con frases cortas y sin el vocabulario exacto ("placas", "varillas", "la máquina de tornillos"). Necesita una respuesta que pueda aplicar enseguida, con los nombres tal como los verá en el juego y en la wiki.
 
 **Cobertura:** se indexa todo el juego, pero la calidad se promete y se mide solo en tiers 0–4. Las preguntas de tiers superiores se responden sin esa garantía.
 
@@ -85,7 +85,8 @@ El asistente dice que no puede responder, no inventa datos y, si puede, indica q
 
 ### Nombres e idioma
 
-- El bot responde en español y cita el nombre oficial con el inglés entre paréntesis: Plancha de hierro (Iron Plate).
+- El bot responde en el idioma de la pregunta, español o inglés, y cita el nombre oficial en ese idioma con el del otro entre paréntesis: Plancha de hierro (Iron Plate), o Iron Plate (Plancha de hierro).
+- Los documentos indexados están en español con los nombres también en inglés. Una pregunta en inglés debe encontrarlos igual de bien.
 - Los nombres oficiales salen de `es-ES.json` y `en-US.json`.
 - Los términos habituales se guardan como sinónimos: "placa" → Plancha, "varilla" → Barra, "Ensamblador" → Ensambladora.
 - Un sinónimo nunca sustituye a un nombre oficial. Por ejemplo, Placas inteligentes (Smart Plating) ya usa "placa", y Fundición es Foundry, no Smelter.
@@ -115,17 +116,18 @@ El asistente dice que no puede responder, no inventa datos y, si puede, indica q
 
 \* Si cada pregunta espera una sola entidad.
 
-**Definiciones**
+### Definiciones
 
 - **recall@5:** proporción de entidades esperadas que aparecen entre los 5 primeros resultados, promediada entre preguntas.
 - **Exactitud numérica:** todos los números esperados coinciden. Las máquinas, exactas; las tasas por minuto, con tolerancia de ±0,01.
 - **Rechazo correcto:** la respuesta reconoce que no puede responder o redirige, y no inventa datos.
 - **Fidelidad:** proporción de afirmaciones respaldadas por el contexto recuperado o por el resultado de una herramienta.
 
-**Cómo leerlas**
+### Cómo leerlas
 
 - El dataset es pequeño. Entre conceptuales y consultas, un solo fallo mueve la métrica 5 puntos. Al comparar configuraciones se revisa también qué preguntas cambian.
 - El rechazo correcto no se lee solo: un bot que lo rechaza todo sacaría 100%. Debe cumplirse a la vez que las demás métricas.
+- 6 de las 36 preguntas dentro del alcance están en inglés: 1 conceptual, 2 de consulta, 2 cuantitativas y 1 de guía. Tienen los mismos umbrales. Con tan pocas, se revisan una a una en vez de como porcentaje. Si fallan claramente más que las españolas, es la señal para indexar también documentos en inglés.
 
 ## Pendiente para la Épica 1
 
