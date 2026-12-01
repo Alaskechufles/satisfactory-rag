@@ -18,7 +18,7 @@ from typing import Protocol, runtime_checkable
 
 from eval.dataset import TARGET_COUNTS, DatasetError, fingerprint, load_dataset
 from eval.metrics import recall_at_k, reciprocal_rank
-from eval.schema import EvalQuestion, QuestionType
+from eval.schema import EvalQuestion, Language, QuestionType
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATASET = ROOT / "eval" / "dataset.jsonl"
@@ -62,8 +62,8 @@ class GroupReport:
     count: int
     recall: float
     mrr: float
-    incomplete: tuple[str, ...]
-    """Ids of the questions whose recall is below 1."""
+    incomplete: tuple[EvalQuestion, ...]
+    """Questions whose recall is below 1."""
 
 
 def evaluate(
@@ -75,13 +75,13 @@ def evaluate(
 def _evaluate_group(
     group: Group, questions: Sequence[EvalQuestion], retriever: Retriever, k: int
 ) -> GroupReport:
-    recalls: dict[str, float] = {}
+    recalls: dict[EvalQuestion, float] = {}
     ranks: list[float] = []
     for question in questions:
         if question.question_type not in group.types:
             continue
         retrieved = retriever.retrieve(question.question, k)
-        recalls[question.id] = recall_at_k(question.expected_entities, retrieved, k)
+        recalls[question] = recall_at_k(question.expected_entities, retrieved, k)
         ranks.append(reciprocal_rank(question.expected_entities, retrieved, k))
     count = len(recalls)
     return GroupReport(
@@ -89,7 +89,7 @@ def _evaluate_group(
         count=count,
         recall=fsum(recalls.values()) / count if count else 0.0,
         mrr=fsum(ranks) / count if count else 0.0,
-        incomplete=tuple(id_ for id_, recall in recalls.items() if recall < 1),
+        incomplete=tuple(question for question, recall in recalls.items() if recall < 1),
     )
 
 
@@ -111,12 +111,17 @@ def render_report(reports: Sequence[GroupReport], k: int) -> str:
             threshold = f"≥ {report.group.threshold:.2f}"
             if report.count:
                 met = "sí" if meets_threshold(report.recall, report.group.threshold) else "no"
-        incomplete = ", ".join(report.incomplete) or "-"
+        incomplete = ", ".join(_label(question) for question in report.incomplete) or "-"
         rows.append(
             f"| {report.group.name} | {report.count} | {recall} | {mrr} "
             f"| {threshold} | {met} | {incomplete} |"
         )
     return "\n".join(rows) + "\n"
+
+
+def _label(question: EvalQuestion) -> str:
+    # English questions are few, so they are reviewed one by one (docs/scope.md)
+    return f"{question.id} (en)" if question.language is Language.EN else question.id
 
 
 def render_counts(questions: Sequence[EvalQuestion]) -> str:

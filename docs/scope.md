@@ -132,4 +132,4 @@ El asistente dice que no puede responder, no inventa datos y, si puede, indica q
 ## Pendiente para la Épica 1
 
 - **Idioma de las descripciones.** Algunas traducciones invierten el significado: la Ensambladora "Crafts 2 parts into another part" aparece como "Fabrica 2 piezas a partir de otra". Hay que decidir si las descripciones se toman del inglés y solo los nombres del español.
-- **Versión del juego.** Confirmar la versión exacta de los JSON para fijar `game_version`.
+- **Versión del juego.** Los JSON son de la versión 1.2, copiados de la instalación del juego. No incluyen ningún número de versión, así que el manifest (F1.5) tendrá que registrarlo a mano en `game_version`.
