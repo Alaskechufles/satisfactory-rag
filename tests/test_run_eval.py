@@ -43,7 +43,8 @@ def test_metrics_match_the_values_worked_out_by_hand() -> None:
 def test_questions_with_incomplete_recall_are_listed() -> None:
     main_group, guide = reports().values()
 
-    assert (main_group.incomplete, guide.incomplete) == (("Q001",), ())
+    assert [q.id for q in main_group.incomplete] == ["Q001"]
+    assert guide.incomplete == ()
 
 
 def test_k_reaches_the_metric() -> None:
@@ -126,7 +127,8 @@ def test_finished_run_adds_an_entry_to_the_log(
     assert "- **Commit:** abc1234\n" in text
     assert f"`{RETRIEVER}`, k=5" in text
     assert "5 preguntas, huella `" in text
-    assert "| Conceptual + consulta | 2 | 0.750 | 0.750 | ≥ 0.85 | no | Q001 |" in text
+    # Q001 is asked in English, so it is marked for review one by one
+    assert "| Conceptual + consulta | 2 | 0.750 | 0.750 | ≥ 0.85 | no | Q001 (en) |" in text
     assert "| Guía | 1 | 1.000 | 0.333 | ≥ 0.70 | sí | - |" in text
     assert "| Guía | 1 | 1.000 | 0.333 |" in capsys.readouterr().out
 
@@ -141,6 +143,16 @@ def test_log_is_append_only_with_a_single_title(tmp_path: Path) -> None:
     assert after.startswith(before)
     assert after.count("# Registro de evaluación\n") == 1
     assert after.count("\n## ") == 2
+
+
+def test_only_english_questions_are_marked(capsys: pytest.CaptureFixture[str]) -> None:
+    # A retriever that finds nothing leaves every question incomplete
+    assert cli("--retriever", "tests.fakes:empty_retriever", "--no-log") == 0
+
+    out = capsys.readouterr().out
+    assert "| no | Q001 (en), Q002 |" in out
+    assert "| sí | Q003 |" not in out
+    assert "| no | Q003 |" in out
 
 
 def test_no_log_prints_the_report_without_writing(

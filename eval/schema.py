@@ -30,6 +30,13 @@ class QuestionType(StrEnum):
     OUT_OF_SCOPE = "out_of_scope"
 
 
+class Language(StrEnum):
+    """Language the question is asked in; the answer must use the same one."""
+
+    ES = "es"
+    EN = "en"
+
+
 class Difficulty(StrEnum):
     EASY = "easy"
     MEDIUM = "medium"
@@ -73,6 +80,7 @@ class EvalQuestion(_DatasetModel):
     # The id does not encode the type, so reclassifying a question keeps its history
     id: Annotated[str, StringConstraints(pattern=r"^Q\d{3}$")]
     question: NonBlankStr
+    language: Language
     question_type: QuestionType
     expected_answer: NonBlankStr
     expected_entities: tuple[EntityId, ...]
