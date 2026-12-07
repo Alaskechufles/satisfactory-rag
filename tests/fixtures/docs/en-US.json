@@ -1,0 +1,98 @@
+[
+  {
+    "NativeClass": "/Script/CoreUObject.Class'/Script/FactoryGame.FGResourceDescriptor'",
+    "Classes": [
+      {
+        "ClassName": "Desc_Water_C",
+        "mDisplayName": "Water",
+        "mDescription": "Test text for Desc_Water_C.",
+        "mForm": "RF_LIQUID"
+      }
+    ]
+  },
+  {
+    "NativeClass": "/Script/CoreUObject.Class'/Script/FactoryGame.FGItemDescriptor'",
+    "Classes": [
+      {
+        "ClassName": "Desc_IronRod_C",
+        "mDisplayName": "Iron Rod",
+        "mDescription": "Test text for Desc_IronRod_C.",
+        "mForm": "RF_SOLID"
+      },
+      {
+        "ClassName": "Desc_Rotor_C",
+        "mDisplayName": "Rotor",
+        "mDescription": "Test text for Desc_Rotor_C.",
+        "mForm": "RF_SOLID"
+      },
+      {
+        "ClassName": "Desc_IronScrew_C",
+        "mDisplayName": "Screws",
+        "mDescription": "Test text for Desc_IronScrew_C.",
+        "mForm": "RF_SOLID"
+      }
+    ]
+  },
+  {
+    "NativeClass": "/Script/CoreUObject.Class'/Script/FactoryGame.FGRecipe'",
+    "Classes": [
+      {
+        "ClassName": "Recipe_Rotor_C",
+        "mDisplayName": "Rotor",
+        "mIngredients": "((ItemClass=\"/Script/Engine.BlueprintGeneratedClass'/Game/FactoryGame/Resource/Parts/IronRod/Desc_IronRod.Desc_IronRod_C'\",Amount=5),(ItemClass=\"/Script/Engine.BlueprintGeneratedClass'/Game/FactoryGame/Resource/Parts/IronScrew/Desc_IronScrew.Desc_IronScrew_C'\",Amount=25))",
+        "mProduct": "((ItemClass=\"/Script/Engine.BlueprintGeneratedClass'/Game/FactoryGame/Resource/Parts/Rotor/Desc_Rotor.Desc_Rotor_C'\",Amount=1))",
+        "mManufactoringDuration": "15.000000",
+        "mProducedIn": "(\"/Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C\",\"/Game/FactoryGame/Buildable/-Shared/WorkBench/BP_WorkBenchComponent.BP_WorkBenchComponent_C\",\"/Script/FactoryGame.FGBuildableAutomatedWorkBench\")"
+      },
+      {
+        "ClassName": "Recipe_AssemblerMk1_C",
+        "mDisplayName": "Assembler",
+        "mIngredients": "((ItemClass=\"/Script/Engine.BlueprintGeneratedClass'/Game/FactoryGame/Resource/Parts/IronPlateReinforced/Desc_IronPlateReinforced.Desc_IronPlateReinforced_C'\",Amount=8),(ItemClass=\"/Script/Engine.BlueprintGeneratedClass'/Game/FactoryGame/Resource/Parts/Rotor/Desc_Rotor.Desc_Rotor_C'\",Amount=4),(ItemClass=\"/Script/Engine.BlueprintGeneratedClass'/Game/FactoryGame/Resource/Parts/Cable/Desc_Cable.Desc_Cable_C'\",Amount=10))",
+        "mProduct": "((ItemClass=\"/Script/Engine.BlueprintGeneratedClass'/Game/FactoryGame/Buildable/Factory/AssemblerMk1/Desc_AssemblerMk1.Desc_AssemblerMk1_C'\",Amount=1))",
+        "mManufactoringDuration": "1.000000",
+        "mProducedIn": "(\"/Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C\")"
+      }
+    ]
+  },
+  {
+    "NativeClass": "/Script/CoreUObject.Class'/Script/FactoryGame.FGBuildingDescriptor'",
+    "Classes": [
+      {
+        "ClassName": "Desc_AssemblerMk1_C",
+        "mDisplayName": "",
+        "mDescription": "Test text for Desc_AssemblerMk1_C."
+      }
+    ]
+  },
+  {
+    "NativeClass": "/Script/CoreUObject.Class'/Script/FactoryGame.FGSchematic'",
+    "Classes": [
+      {
+        "ClassName": "Schematic_2-1_C",
+        "mDisplayName": "Part Assembly",
+        "mDescription": "Test text for Schematic_2-1_C.",
+        "mType": "EST_Milestone",
+        "mTechTier": "2",
+        "mCost": "((ItemClass=\"/Script/Engine.BlueprintGeneratedClass'/Game/FactoryGame/Resource/Parts/Cable/Desc_Cable.Desc_Cable_C'\",Amount=200),(ItemClass=\"/Script/Engine.BlueprintGeneratedClass'/Game/FactoryGame/Resource/Parts/IronRod/Desc_IronRod.Desc_IronRod_C'\",Amount=200),(ItemClass=\"/Script/Engine.BlueprintGeneratedClass'/Game/FactoryGame/Resource/Parts/IronScrew/Desc_IronScrew.Desc_IronScrew_C'\",Amount=500),(ItemClass=\"/Script/Engine.BlueprintGeneratedClass'/Game/FactoryGame/Resource/Parts/IronPlate/Desc_IronPlate.Desc_IronPlate_C'\",Amount=300))",
+        "mUnlocks": [
+          {
+            "Class": "BP_UnlockRecipe_C",
+            "mRecipes": "(\"/Script/Engine.BlueprintGeneratedClass'/Game/FactoryGame/Recipes/Buildings/Recipe_AssemblerMk1.Recipe_AssemblerMk1_C'\",\"/Script/Engine.BlueprintGeneratedClass'/Game/FactoryGame/Recipes/Assembler/Recipe_Rotor.Recipe_Rotor_C'\")"
+          }
+        ],
+        "mSchematicDependencies": []
+      }
+    ]
+  },
+  {
+    "NativeClass": "/Script/CoreUObject.Class'/Script/FactoryGame.FGBuildableManufacturer'",
+    "Classes": [
+      {
+        "ClassName": "Build_AssemblerMk1_C",
+        "mDisplayName": "Assembler",
+        "mDescription": "Test text for Build_AssemblerMk1_C.",
+        "mPowerConsumption": "15.000000"
+      }
+    ]
+  }
+]
